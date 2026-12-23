@@ -4,7 +4,7 @@ import com.wnyyy.wanderingpets.config.ModConfig;
 import com.wnyyy.wanderingpets.duck.ICatWanderAccessor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.goal.CatLieOnBedGoal;
+import net.minecraft.world.entity.ai.goal.CatLieOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.animal.feline.Cat;
@@ -41,7 +41,7 @@ public abstract class CatMixin extends TamableAnimal implements ICatWanderAccess
             wpets$notSleptTicks++;
             if (ModConfig.isDebugMode() && this.tickCount % 50 == 0) {
                 Set<WrappedGoal> allGoals = this.goalSelector.getAvailableGoals();
-                allGoals.stream().filter(goal -> goal.getGoal() instanceof CatLieOnBedGoal).findFirst().ifPresent(lieOnBed ->
+                allGoals.stream().filter(goal -> goal.getGoal() instanceof CatLieOnBlockGoal).findFirst().ifPresent(lieOnBed ->
                         LOG.info("LieOnBed | Running: {} | notSlept: {}", lieOnBed.isRunning(), wpets$notSleptTicks));
                 allGoals.stream().filter(goal -> goal.getGoal() instanceof CatSitOnBlockGoal).findFirst().ifPresent(sitOnBlock ->
                         LOG.info("SitOnBlock | Running: {} | notSitted: {}", sitOnBlock.isRunning(), wpets$notSittedTicks));
