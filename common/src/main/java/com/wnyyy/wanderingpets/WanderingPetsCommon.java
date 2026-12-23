@@ -72,9 +72,9 @@ public class WanderingPetsCommon {
         boolean shouldWander = !shouldFollowAccessor.wanderingpets$shouldWander();
         shouldFollowAccessor.wanderingpets$setShouldWander(shouldWander);
 
-        player.displayClientMessage(Component.translatable(
-                shouldWander ? "wanderingpets.wander" : "wanderingpets.follow", mob.getName()
-        ), false);
+                player.sendSystemMessage(Component.translatable(
+                shouldWander ? "wanderingpets.wander" : "wanderingpets.follow"
+        ));
 
         return InteractionResult.SUCCESS;
     }
