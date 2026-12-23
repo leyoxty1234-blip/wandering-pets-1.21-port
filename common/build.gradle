@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly 'org.jetbrains:annotations:24.1.0'
     compileOnly 'org.slf4j:slf4j-api:2.0.16'
