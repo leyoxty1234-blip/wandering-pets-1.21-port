@@ -56,9 +56,9 @@ public class ModConfig {
         ENABLED_ENTITY_TYPES = new HashSet<>();
         configData = loadedData;
 
-        if (configData.enableBehaviorCats) ENABLED_ENTITY_TYPES.add(EntityType.CAT);
-        if (configData.enableBehaviorWolves) ENABLED_ENTITY_TYPES.add(EntityType.WOLF);
-        if (configData.enableBehaviorParrots) ENABLED_ENTITY_TYPES.add(EntityType.PARROT);
+                if (configData.enableBehaviorCats) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("cat")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
+        if (configData.enableBehaviorWolves) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("wolf")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
+        if (configData.enableBehaviorParrots) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("parrot")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
     }
 
     public static boolean isWanderBehaviorEnabled(LivingEntity entity) {
@@ -99,9 +99,9 @@ public class ModConfig {
 
     public static void rebuildEnabledEntities(ServerLevel level) {
         ENABLED_ENTITY_TYPES.clear();
-        if (configData.enableBehaviorCats) ENABLED_ENTITY_TYPES.add(EntityType.CAT);
-        if (configData.enableBehaviorWolves) ENABLED_ENTITY_TYPES.add(EntityType.WOLF);
-        if (configData.enableBehaviorParrots) ENABLED_ENTITY_TYPES.add(EntityType.PARROT);
+                if (configData.enableBehaviorCats) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("cat")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
+        if (configData.enableBehaviorWolves) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("wolf")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
+        if (configData.enableBehaviorParrots) BuiltInRegistries.ENTITY_TYPE.get(Identifier.withDefaultNamespace("parrot")).ifPresent(h -> ENABLED_ENTITY_TYPES.add(h.value()));
         if (configData.enableModdedEntities) {
             ENABLED_ENTITY_TYPES.addAll(getModdedMobs(level));
         }
