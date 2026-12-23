@@ -36,4 +36,3 @@ plugins {
 rootProject.name = 'wanderingpets-port-1.21-port'
 include('common')
 include('fabric')
-include('neoforge')
