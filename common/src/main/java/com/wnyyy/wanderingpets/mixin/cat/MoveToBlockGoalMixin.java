@@ -3,7 +3,7 @@ package com.wnyyy.wanderingpets.mixin.cat;
 import com.wnyyy.wanderingpets.config.ModConfig;
 import com.wnyyy.wanderingpets.duck.ICatWanderAccessor;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.goal.CatLieOnBedGoal;
+import net.minecraft.world.entity.ai.goal.CatLieOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.animal.feline.Cat;
@@ -48,7 +48,7 @@ public abstract class MoveToBlockGoalMixin {
                     LOG.info("canContinueToUse - Sit | {}/{}", wanderingpets$sittingTicks, ModConfig.CatsRelaxingProfile.sitDur());
                 }
                 catAccessor.wanderingpets$setNotSittedTicks(0);
-            } else if (self instanceof CatLieOnBedGoal) {
+            } else if (self instanceof CatLieOnBlockGoal) {
                 wanderingpets$sleepingTicks++;
                 canContinue = wanderingpets$sleepingTicks <= ModConfig.CatsRelaxingProfile.sleepDur();
                 if (ModConfig.isDebugMode() && wanderingpets$sleepingTicks % 50 == 0) {
@@ -87,7 +87,7 @@ public abstract class MoveToBlockGoalMixin {
 
         if (self instanceof CatSitOnBlockGoal) {
             bCanUse = catAccessor.wanderingpets$getNotSittedTicks() > ModConfig.CatsRelaxingProfile.sitCd();
-        } else if (self instanceof CatLieOnBedGoal) {
+        } else if (self instanceof CatLieOnBlockGoal) {
             bCanUse = catAccessor.wanderingpets$getNotSleptTicks() > ModConfig.CatsRelaxingProfile.sleepCd();
         }
         return bCanUse;
@@ -97,7 +97,7 @@ public abstract class MoveToBlockGoalMixin {
     @Inject(at = @At("HEAD"), method = "acceptedDistance", cancellable = true)
     public void acceptedDistance(CallbackInfoReturnable<Double> cir) {
         MoveToBlockGoal self = (MoveToBlockGoal) (Object) this;
-        if (ModConfig.isBetterCatBehaviorEnabled() && mob instanceof Cat cat && cat.isTame() && cat.getOwner() != null &&  (self instanceof CatLieOnBedGoal || self instanceof  CatSitOnBlockGoal)) {
+        if (ModConfig.isBetterCatBehaviorEnabled() && mob instanceof Cat cat && cat.isTame() && cat.getOwner() != null &&  (self instanceof CatLieOnBlockGoal || self instanceof  CatSitOnBlockGoal)) {
             cir.setReturnValue(1.45);
         }
     }
@@ -106,7 +106,7 @@ public abstract class MoveToBlockGoalMixin {
     @ModifyVariable(method = "findNearestBlock", at = @At("STORE"), name = "i")
     private int overrideSearchRange(int original) {
         MoveToBlockGoal self = (MoveToBlockGoal) (Object) this;
-        if (ModConfig.isBetterCatBehaviorEnabled() && (self instanceof CatLieOnBedGoal || self instanceof CatSitOnBlockGoal)) {
+        if (ModConfig.isBetterCatBehaviorEnabled() && (self instanceof CatLieOnBlockGoal || self instanceof CatSitOnBlockGoal)) {
             return original*2;
         }
         return original;
